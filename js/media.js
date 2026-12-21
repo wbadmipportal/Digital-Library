@@ -126,8 +126,7 @@ function renderExpandedDetailsHtml(v) {
           : ''
       }
 
-      <div class="video-card__details-footer">
-        <span class="section-subtitle">${escapeHtml(v.source || 'Official YouTube oEmbed')}</span>
+      <div class="video-card__details-footer" style="justify-content:flex-end;">
         <a href="${escapeHtml(v.original_url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;">Watch on YouTube &#8599;</a>
       </div>
     </div>
