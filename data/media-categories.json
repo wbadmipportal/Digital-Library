@@ -1,0 +1,86 @@
+[
+  {
+    "id": "irrigation-minor-irrigation",
+    "name": "Irrigation & Minor Irrigation Schemes",
+    "order": 1,
+    "description": "Check dams, mini RLI, SFMIS, water detention structures, and creek irrigation initiatives.",
+    "video_count": 7
+  },
+  {
+    "id": "water-user-associations",
+    "name": "Water User Associations (WUA)",
+    "order": 2,
+    "description": "WUA governance, awards, participatory irrigation management, and community ownership.",
+    "video_count": 2
+  },
+  {
+    "id": "agriculture-support-services",
+    "name": "Agriculture Support Services",
+    "order": 3,
+    "description": "SRI, seed treatment, mechanized farming, and improved agronomic practices.",
+    "video_count": 3
+  },
+  {
+    "id": "horticulture-plantation",
+    "name": "Horticulture & Plantation",
+    "order": 4,
+    "description": "Orchard plantation, mixed fruit cultivation, and productive use of degraded lands.",
+    "video_count": 3
+  },
+  {
+    "id": "fisheries-fish-farming",
+    "name": "Fisheries & Fish Farming",
+    "order": 5,
+    "description": "Scientific inland aquaculture and pond-based rural fisheries.",
+    "video_count": 1
+  },
+  {
+    "id": "farmer-success-stories",
+    "name": "Farmer Success Stories",
+    "order": 6,
+    "description": "Beneficiary experiences and documented livelihoods transformation.",
+    "video_count": 1
+  },
+  {
+    "id": "women-empowerment",
+    "name": "Women Empowerment",
+    "order": 7,
+    "description": "Women farmers, SHGs, and Matri Shakti collectives in minor irrigation.",
+    "video_count": 0
+  },
+  {
+    "id": "community-development",
+    "name": "Community Development",
+    "order": 8,
+    "description": "Village-level rural economy transformation and collective institutions.",
+    "video_count": 0
+  },
+  {
+    "id": "training-capacity-building",
+    "name": "Training & Capacity Building",
+    "order": 9,
+    "description": "Field demonstrations, farmer training, and institutional capacity building.",
+    "video_count": 0
+  },
+  {
+    "id": "technology-gis-initiatives",
+    "name": "Technology & GIS Initiatives",
+    "order": 10,
+    "description": "Remote sensing, GIS mapping, and digital project monitoring.",
+    "video_count": 0
+  },
+  {
+    "id": "project-activities-events",
+    "name": "Project Activities & Events",
+    "order": 11,
+    "description": "Annual reviews, awards, project leadership reflections, and project milestones.",
+    "video_count": 3
+  },
+  {
+    "id": "general-project-videos",
+    "name": "General Project Videos",
+    "order": 12,
+    "description": "Overviews and general project films requiring category confirmation.",
+    "video_count": 1
+  }
+]

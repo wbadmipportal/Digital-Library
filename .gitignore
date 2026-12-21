@@ -1,0 +1,27 @@
+# Environment, credentials & secrets (never commit)
+.env
+.env.*
+*.key
+*.pem
+.dev_secret_key
+
+# Python / Django / Local Databases (excluded from static Digital-Library deployment)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite
+*.sqlite3
+db.sqlite3*
+*.log
+logs/
+backups/
+staticfiles/
+
+# Node / OS / Editor artifacts
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak

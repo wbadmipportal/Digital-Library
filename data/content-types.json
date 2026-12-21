@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Training Manual",
+    "order": 1
+  },
+  {
+    "id": 2,
+    "name": "IEC Material",
+    "order": 2
+  },
+  {
+    "id": 3,
+    "name": "Report / Format",
+    "order": 3
+  },
+  {
+    "id": 4,
+    "name": "Technical Guide",
+    "order": 4
+  },
+  {
+    "id": 5,
+    "name": "Success Story",
+    "order": 5
+  },
+  {
+    "id": 6,
+    "name": "Photograph",
+    "order": 6
+  },
+  {
+    "id": 7,
+    "name": "Presentation",
+    "order": 7
+  },
+  {
+    "id": 8,
+    "name": "Video / Media Reference",
+    "order": 8
+  }
+]

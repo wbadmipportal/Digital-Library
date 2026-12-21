@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WBADMIP – Digital Knowledge &amp; Document Management Portal</title>
+  <link rel="icon" type="image/png" href="./assets/brand/wbadmip-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./css/styles.css?v=20261221-gh1">
+  <script src="./vendor/pdfjs/pdf.min.js"></script>
+  <script src="./vendor/mammoth/mammoth.browser.min.js"></script>
+  <script src="./vendor/jszip/jszip.min.js"></script>
+  <script src="./vendor/sheetjs/xlsx.full.min.js"></script>
+  <script src="./vendor/utif/UTIF.js"></script>
+  <script src="./vendor/tesseract/tesseract.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Institutional Top Bar -->
+  <div class="gov-top-bar">
+    <div class="container gov-top-bar__inner">
+      <div class="gov-top-bar__dept">
+        <span class="gov-dot" aria-hidden="true"></span>
+        <span data-i18n="gov.dept">Water Resources Investigation &amp; Development Department &bull; Government of West Bengal</span>
+      </div>
+      <div class="gov-top-bar__meta" id="gov-auth-bar">
+        <span class="phase-pill" data-i18n="gov.publicPill">Public Library</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Institutional Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#dashboard" class="brand" aria-label="WBADMIP Digital Knowledge Portal Home">
+        <span class="brand__emblem" aria-hidden="true">
+          <img src="./assets/brand/wbadmip-logo.png" alt="WBADMIP" class="brand__logo-img">
+        </span>
+        <span class="brand__text">
+          <span class="brand__abbr" data-i18n="header.abbr">WBADMIP</span>
+          <span class="brand__title" data-i18n="header.title">Digital Knowledge Portal</span>
+        </span>
+      </a>
+
+      <form class="header-search" id="header-search-form" role="search">
+        <label class="sr-only" for="header-search-input">Search knowledge library</label>
+        <span class="header-search__icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="header-search-input"
+          class="header-search__input"
+          placeholder="Search topics, manuals, posters, tags..."
+          data-i18n-placeholder="header.searchPlaceholder"
+          autocomplete="off"
+        >
+        <button type="submit" class="header-search__btn" data-i18n="header.searchBtn">Search</button>
+      </form>
+
+      <div class="header-lang" id="header-lang-switcher" role="group" aria-label="Portal Language">
+        <label for="header-lang-select" class="header-lang__label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span data-i18n="header.langLabel">Language:</span>
+        </label>
+        <select id="header-lang-select" class="header-lang__select" aria-label="Select portal language">
+          <option value="en">English</option>
+          <option value="bn" lang="bn">বাংলা</option>
+          <option value="hi" lang="hi">हिन्दी</option>
+        </select>
+      </div>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+        data-i18n-aria="header.navToggle"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#dashboard" class="nav-link" data-route="dashboard" data-i18n="nav.dashboard">Dashboard</a>
+        <a href="#library" class="nav-link" data-route="library" data-i18n="nav.library">Library</a>
+        <a href="#categories" class="nav-link" data-route="categories" data-i18n="nav.categories">Topics</a>
+        <a href="/wbadmip" class="nav-link" data-route="wbadmip" id="nav-wbadmip-link" data-i18n="nav.wbadmip">WBADMIP</a>
+        <div class="nav-dropdown" id="nav-media-dropdown">
+          <button type="button" class="nav-link nav-dropdown__toggle" id="nav-media-toggle" aria-expanded="false" aria-controls="nav-media-menu" data-route="media-centre">
+            <span data-i18n="nav.mediaCentre">Media Centre</span>
+            <span aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown__menu" id="nav-media-menu" hidden>
+            <a href="/gallery" class="nav-dropdown__item" data-media-nav="gallery" data-i18n="nav.gallery">Photo Gallery</a>
+            <a href="/media/youtube" class="nav-dropdown__item" data-media-nav="youtube" data-i18n="nav.youtube">YouTube Videos</a>
+            <a href="/media/blog" class="nav-dropdown__item" data-media-nav="blog" data-social-platform="blog" data-i18n="nav.blog">Project Blog</a>
+            <a href="/media/facebook" class="nav-dropdown__item" data-media-nav="facebook" data-social-platform="facebook" data-i18n="nav.facebook">Facebook Updates</a>
+            <a href="/media/x" class="nav-dropdown__item" data-media-nav="x" data-social-platform="twitter" data-i18n="nav.twitter">X / Twitter Updates</a>
+          </div>
+        </div>
+        <a href="#submissions" class="nav-link" data-route="submissions" id="nav-submissions-link" hidden data-i18n="nav.submissions">Upload &amp; My Submissions</a>
+        <a href="#pending" class="nav-link" data-route="pending" id="nav-pending-link" hidden>
+          <span data-i18n="nav.pending">Pending Review</span>
+          <span class="nav-badge" id="nav-pending-badge">0</span>
+        </a>
+        <a href="#superadmin" class="nav-link nav-link--admin" data-route="superadmin" id="nav-superadmin-link" hidden data-i18n="nav.superadmin">
+          Super Admin Console
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div class="container">
+      <div id="app-view" class="app-view">
+        <div class="loading-panel">
+          <div class="spinner" aria-hidden="true"></div>
+          <p data-i18n="common.loadingPortal">Loading WBADMIP Knowledge Portal&hellip;</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Institutional Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-col--brand">
+        <div class="footer-brand">
+          <span class="footer-brand__mark" aria-hidden="true">
+            <img src="./assets/brand/wbadmip-logo.png" alt="WBADMIP" class="footer-brand__logo-img">
+          </span>
+          <div>
+            <strong class="footer-brand__title">WBADMIP</strong>
+            <div class="footer-brand__sub" data-i18n="footer.sub">West Bengal Accelerated Development of Minor Irrigation Project</div>
+          </div>
+        </div>
+        <p class="footer-desc" data-i18n="footer.desc">
+          Digital knowledge repository for project resources, field guides, and community irrigation learning.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footer.explore">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="#dashboard" data-i18n="nav.dashboard">Dashboard</a></li>
+          <li><a href="#library" data-i18n="nav.library">Library</a></li>
+          <li><a href="#categories" data-i18n="nav.categories">Topics</a></li>
+          <li><a href="/wbadmip" data-footer-route="/wbadmip" data-i18n="nav.wbadmip">WBADMIP</a></li>
+          <li><a href="/media/youtube" data-footer-route="/media/youtube" data-i18n="nav.youtube">YouTube Videos</a></li>
+          <li><a href="/gallery" data-footer-route="/gallery" data-i18n="nav.gallery">Photo Gallery</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footer.topics">Topics</h3>
+        <ul class="footer-links">
+          <li><a href="#topic/project-scheme-info" data-footer-topic="project-scheme-info" data-i18n="topic.project-scheme-info.name">Project &amp; Scheme Information</a></li>
+          <li><a href="#topic/wua-community-dev" data-footer-topic="wua-community-dev" data-i18n="topic.wua-community-dev.name">WUA &amp; Community Development</a></li>
+          <li><a href="#topic/agriculture-horticulture" data-footer-topic="agriculture-horticulture" data-i18n="topic.agriculture-horticulture.name">Agriculture &amp; Horticulture</a></li>
+          <li><a href="#topic/fisheries-pond-mgmt" data-footer-topic="fisheries-pond-mgmt" data-i18n="topic.fisheries-pond-mgmt.name">Fisheries &amp; Pond Management</a></li>
+          <li><a href="#topic/institutional-development" data-footer-topic="institutional-development" data-i18n="topic.institutional-development.name">Institutional Development</a></li>
+          <li><a href="#topic/field-activities-villages" data-footer-topic="field-activities-villages" data-i18n="topic.field-activities-villages.name">Field Activities &amp; Model Villages</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footer.officialLinks">Official Links</h3>
+        <ul class="footer-links footer-links--external">
+          <li>
+            <a href="https://wbadmip.wb.gov.in/" target="_blank" rel="noopener noreferrer">
+              <span>wbadmip.wb.gov.in</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://wbadmip.wb.gov.in/gallery" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="footer.officialGallery">Official Gallery</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://wbadmip.wb.gov.in/videos" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="footer.officialVideos">Official Videos</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://youtube.com/@admiproject4949" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="footer.admiYoutube">ADMI YouTube</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom__inner">
+        <span data-i18n="footer.copyright">&copy; WBADMIP &bull; WRI&amp;DD, Government of West Bengal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modal-title">Modal Title</h2>
+        <button type="button" class="btn-icon" id="modal-close" aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body" id="modal-body"></div>
+      <div class="modal__footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Knowledge Assistant Mount -->
+  <div id="ka-root"></div>
+
+  <!-- Toast Region -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js?v=20261221-gh1"></script>
+</body>
+</html>

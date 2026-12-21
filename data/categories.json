@@ -1,0 +1,44 @@
+[
+  {
+    "id": "project-scheme-info",
+    "name": "Project & Scheme Information",
+    "order": 1,
+    "description": "Core WBADMIP background, minor irrigation scheme types, solar pump O&M, and project media references.",
+    "is_custom": false
+  },
+  {
+    "id": "wua-community-dev",
+    "name": "WUA & Community Development",
+    "order": 2,
+    "description": "Water User Association formation, sustainability, corpus fund building, transparency practices, and training manuals.",
+    "is_custom": false
+  },
+  {
+    "id": "agriculture-horticulture",
+    "name": "Agriculture & Horticulture",
+    "order": 3,
+    "description": "Nursery seedling production, vermicomposting, farm mechanization, crop planning, and agricultural support services.",
+    "is_custom": false
+  },
+  {
+    "id": "fisheries-pond-mgmt",
+    "name": "Fisheries & Pond Management",
+    "order": 4,
+    "description": "Pond water quality remedies, homemade fish feed, organic bio-juice, Pangas monoculture, and freshwater prawn farming.",
+    "is_custom": false
+  },
+  {
+    "id": "institutional-development",
+    "name": "Institutional Development",
+    "order": 5,
+    "description": "WUA umbrella governance, statutory audit & Societies Act renewal checklists, and monthly progress reporting formats.",
+    "is_custom": false
+  },
+  {
+    "id": "field-activities-villages",
+    "name": "Field Activities & Model Villages",
+    "order": 6,
+    "description": "Demonstrative WUA success stories, integrated Model Village initiatives, and community impact documentation.",
+    "is_custom": false
+  }
+]

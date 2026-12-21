@@ -1,0 +1,40 @@
+{
+  "channels": [
+    {
+      "platform": "blog",
+      "display_name": "Project Blog",
+      "handle_or_slug": "wbadmip.blogspot.com",
+      "profile_url": "https://wbadmip.blogspot.com/",
+      "embed_url": "",
+      "description": "Official WBADMIP Field Stories, Case Studies & Innovations Blog linked from wbadmip.wb.gov.in.",
+      "is_verified": true,
+      "is_visible_public": true,
+      "verification_note": "Verified directly in https://wbadmip.wb.gov.in/ navigation; 35 full posts archived via official Blogger Atom feed.",
+      "updated_at": "2026-12-19T13:44:21.832615+05:30"
+    },
+    {
+      "platform": "facebook",
+      "display_name": "Facebook Updates",
+      "handle_or_slug": "facebook.com/wbadmip",
+      "profile_url": "https://www.facebook.com/wbadmip/",
+      "embed_url": "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fwbadmip%2F&tabs=timeline&width=500&height=640&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false",
+      "description": "Official WBADMIP Facebook Page linked from https://wbadmip.wb.gov.in/ footer.",
+      "is_verified": true,
+      "is_visible_public": true,
+      "verification_note": "Verified footer link https://www.facebook.com/wbadmip/about/. Embedded via official Facebook Page & Post plugins with graceful fallback when browser/Meta restricts access.",
+      "updated_at": "2026-12-19T13:44:21.846721+05:30"
+    },
+    {
+      "platform": "twitter",
+      "display_name": "X / Twitter Updates",
+      "handle_or_slug": "@wbadmip",
+      "profile_url": "https://twitter.com/wbadmip",
+      "embed_url": "",
+      "description": "Official WBADMIP X (Twitter) handle linked from https://wbadmip.wb.gov.in/ footer.",
+      "is_verified": true,
+      "is_visible_public": true,
+      "verification_note": "Verified footer link https://twitter.com/wbadmip. Supports official public tweet embeds added by Super Admin with direct fallback links.",
+      "updated_at": "2026-12-19T13:44:21.859411+05:30"
+    }
+  ]
+}

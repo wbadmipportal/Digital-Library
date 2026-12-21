@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting &mdash; WBADMIP Digital Knowledge Portal</title>
+  <script>
+    (function () {
+      var slug = 'Digital-Library';
+      var pathname = window.location.pathname || '/';
+      var base = pathname.indexOf('/' + slug) === 0 ? '/' + slug : '';
+      var subPath = pathname.slice(base.length) || '/';
+      var q = window.location.search ? window.location.search.slice(1) : '';
+      var dest =
+        (base || '') +
+        '/?p=' + encodeURIComponent(subPath) +
+        (q ? '&q=' + encodeURIComponent(q) : '') +
+        (window.location.hash || '');
+      window.location.replace(dest);
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to WBADMIP Digital Knowledge Portal&hellip;</p>
+</body>
+</html>
