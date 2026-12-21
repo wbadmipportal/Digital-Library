@@ -254,7 +254,27 @@ function parseRoute() {
   const pathClean = stripBasePath(window.location.pathname || '/');
   const rawHash = window.location.hash.replace(/^#/, '');
 
-  if (!rawHash) {
+  if (pathClean && pathClean !== '/' && pathClean !== '/dashboard') {
+    if (pathClean === '/library') {
+      return { name: 'library' };
+    }
+    if (pathClean === '/categories' || pathClean === '/topics') {
+      return { name: 'categories' };
+    }
+    if (pathClean.startsWith('/topic/')) {
+      const topicSlug = decodeURIComponent(pathClean.slice('/topic/'.length));
+      return { name: 'topic', categoryId: topicSlug || 'all' };
+    }
+    if (pathClean.startsWith('/document/')) {
+      return { name: 'document', docId: decodeURIComponent(pathClean.slice('/document/'.length)) };
+    }
+    if (pathClean === '/pending' || pathClean === '/submissions' || pathClean === '/superadmin') {
+      return { name: pathClean.slice(1) };
+    }
+    if (pathClean === '/activate') {
+      const params = new URLSearchParams(window.location.search || '');
+      return { name: 'activate', token: params.get('token') || '' };
+    }
     if (pathClean === '/wbadmip') {
       return { name: 'wbadmip' };
     }
@@ -551,6 +571,28 @@ const actions = {
     await renderCurrentRoute();
     showToast('Signed out securely.');
   },
+  navigateToDashboard: () => {
+    const dest = routeUrl('/');
+    if (window.location.pathname !== dest || window.location.hash) {
+      window.history.pushState({}, '', dest);
+    }
+    renderCurrentRoute();
+  },
+  navigateToCategories: () => {
+    const dest = routeUrl('/topics');
+    if (window.location.pathname !== dest || window.location.hash) {
+      window.history.pushState({}, '', dest);
+    }
+    renderCurrentRoute();
+  },
+  navigateToDocument: (docId) => {
+    if (!docId) return;
+    const dest = routeUrl(`/document/${encodeURIComponent(docId)}`);
+    if (window.location.pathname !== dest || window.location.hash) {
+      window.history.pushState({}, '', dest);
+    }
+    renderCurrentRoute();
+  },
   navigateToLibrary: (patch = {}) => {
     state.libraryFilter = {
       ...state.libraryFilter,
@@ -559,11 +601,11 @@ const actions = {
       fileType: 'all',
       ...patch,
     };
-    const targetUrl = routeUrl('/#library');
-    if (window.location.hash === '#library' && stripBasePath(window.location.pathname) === '/') {
+    const dest = routeUrl('/library');
+    if (window.location.pathname === dest && !window.location.hash) {
       renderCurrentRoute();
     } else {
-      window.history.replaceState({}, '', targetUrl);
+      window.history.pushState({}, '', dest);
       renderCurrentRoute();
     }
   },
@@ -577,11 +619,12 @@ const actions = {
       fileType: 'all',
       language: 'all',
     };
-    const nextHash = categoryId && categoryId !== 'all' ? `#topic/${encodeURIComponent(categoryId)}` : '#library';
-    if (window.location.hash === nextHash && stripBasePath(window.location.pathname) === '/') {
+    const nextPath = categoryId && categoryId !== 'all' ? `/topic/${encodeURIComponent(categoryId)}` : '/library';
+    const dest = routeUrl(nextPath);
+    if (window.location.pathname === dest && !window.location.hash) {
       renderCurrentRoute();
     } else {
-      window.history.pushState({}, '', routeUrl(`/${nextHash}`));
+      window.history.pushState({}, '', dest);
       renderCurrentRoute();
     }
   },
@@ -595,8 +638,8 @@ const actions = {
   },
   updateLibraryFilter: (patch) => {
     state.libraryFilter = { ...state.libraryFilter, ...patch };
-    if (window.location.hash.startsWith('#topic/')) {
-      window.history.replaceState({}, '', routeUrl('/#library'));
+    if (stripBasePath(window.location.pathname).startsWith('/topic/') || window.location.hash.startsWith('#topic/')) {
+      window.history.replaceState({}, '', routeUrl('/library'));
     }
     renderCurrentRoute();
   },
@@ -780,7 +823,39 @@ async function renderCurrentRoute(options = {}) {
   }
 }
 
+function hydrateShellRouteLinks() {
+  const brandLink = document.querySelector('.brand');
+  if (brandLink) brandLink.setAttribute('href', routeUrl('/'));
+  const routeMap = {
+    dashboard: '/',
+    library: '/library',
+    categories: '/topics',
+    wbadmip: '/wbadmip',
+    submissions: '/submissions',
+    pending: '/pending',
+    superadmin: '/superadmin',
+  };
+  document.querySelectorAll('.primary-nav a[data-route]').forEach((a) => {
+    const r = a.getAttribute('data-route');
+    if (routeMap[r]) a.setAttribute('href', routeUrl(routeMap[r]));
+  });
+  document.querySelectorAll('[data-media-nav]').forEach((a) => {
+    const m = a.getAttribute('data-media-nav');
+    if (m === 'gallery') a.setAttribute('href', routeUrl('/gallery'));
+    else if (m) a.setAttribute('href', routeUrl(`/media/${m === 'twitter' ? 'x' : m}`));
+  });
+  document.querySelectorAll('[data-footer-route]').forEach((a) => {
+    const r = a.getAttribute('data-footer-route');
+    if (r) a.setAttribute('href', routeUrl(r));
+  });
+  document.querySelectorAll('[data-footer-topic]').forEach((a) => {
+    const tId = a.getAttribute('data-footer-topic');
+    if (tId) a.setAttribute('href', routeUrl(`/topic/${encodeURIComponent(tId)}`));
+  });
+}
+
 function bindGlobalEvents() {
+  hydrateShellRouteLinks();
   window.addEventListener('hashchange', renderCurrentRoute);
   window.addEventListener('popstate', renderCurrentRoute);
 
@@ -853,11 +928,67 @@ function bindGlobalEvents() {
     });
   }
 
-  // Ensure hash links clicked while on sub-routes return cleanly to basePath + #hash
+  // Global SPA clean-slash router interceptor (converts any #hash or subpath click into /route URLs)
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (a && stripBasePath(window.location.pathname) !== '/') {
-      window.history.replaceState({}, '', routeUrl(`/${a.getAttribute('href')}`));
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    if (a.hasAttribute('download') || a.getAttribute('target') === '_blank') return;
+
+    const rawHref = (a.getAttribute('href') || '').trim();
+    if (!rawHref || rawHref.startsWith('http://') || rawHref.startsWith('https://') || rawHref.startsWith('mailto:')) {
+      return;
+    }
+
+    let sub = '';
+    if (rawHref.startsWith('#')) {
+      sub = '/' + rawHref.slice(1);
+    } else if (rawHref.startsWith('/#')) {
+      sub = '/' + rawHref.slice(2);
+    } else if (rawHref === './' || rawHref === '/') {
+      sub = '/';
+    } else if (rawHref.startsWith('./')) {
+      sub = '/' + rawHref.slice(2);
+    } else if (rawHref.startsWith('/')) {
+      sub = stripBasePath(rawHref);
+    } else {
+      return;
+    }
+
+    const cleanSub = sub.replace(/\/+$/, '') || '/';
+    if (cleanSub === '/' || cleanSub === '/dashboard') {
+      e.preventDefault();
+      actions.navigateToDashboard();
+    } else if (cleanSub === '/library') {
+      e.preventDefault();
+      actions.navigateToLibrary({ categoryId: 'all', contentType: 'all', contentTypes: null, fileType: 'all' });
+    } else if (cleanSub === '/categories' || cleanSub === '/topics') {
+      e.preventDefault();
+      actions.navigateToCategories();
+    } else if (cleanSub.startsWith('/topic/')) {
+      e.preventDefault();
+      actions.navigateToTopic(decodeURIComponent(cleanSub.slice('/topic/'.length)));
+    } else if (cleanSub.startsWith('/document/')) {
+      e.preventDefault();
+      actions.navigateToDocument(decodeURIComponent(cleanSub.slice('/document/'.length)));
+    } else if (cleanSub === '/wbadmip') {
+      e.preventDefault();
+      actions.navigateToWbadmip();
+    } else if (cleanSub === '/gallery') {
+      e.preventDefault();
+      actions.navigateToGallery();
+    } else if (cleanSub === '/media/youtube') {
+      e.preventDefault();
+      actions.navigateToMediaGallery();
+    } else if (cleanSub.startsWith('/media/youtube/')) {
+      e.preventDefault();
+      actions.navigateToMediaVideo(decodeURIComponent(cleanSub.slice('/media/youtube/'.length)));
+    } else if (cleanSub.startsWith('/media/')) {
+      e.preventDefault();
+      actions.navigateToSocialChannel(cleanSub.slice('/media/'.length));
+    } else if (cleanSub.startsWith('/knowledge/')) {
+      e.preventDefault();
+      actions.navigateToCanonicalResource(cleanSub);
     }
   });
 
@@ -889,7 +1020,10 @@ function bindGlobalEvents() {
     a.addEventListener('click', (e) => {
       e.preventDefault();
       const target = a.getAttribute('data-footer-route');
-      if (target === '/gallery') actions.navigateToGallery();
+      if (target === '/') actions.navigateToDashboard();
+      else if (target === '/library') actions.navigateToLibrary();
+      else if (target === '/topics') actions.navigateToCategories();
+      else if (target === '/gallery') actions.navigateToGallery();
       else if (target === '/media/youtube') actions.navigateToMediaGallery();
       else if (target === '/wbadmip') actions.navigateToWbadmip();
     });
@@ -899,7 +1033,7 @@ function bindGlobalEvents() {
     a.addEventListener('click', (e) => {
       e.preventDefault();
     const targetId = a.getAttribute('data-footer-scroll');
-      window.history.replaceState({}, '', routeUrl('/#dashboard'));
+      window.history.replaceState({}, '', routeUrl('/'));
       renderCurrentRoute().then(() => {
         const target = document.getElementById(targetId);
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });

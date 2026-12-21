@@ -340,9 +340,8 @@ export async function mountHangingGlassGallery(sectionEl, { documents, categorie
     const canonicalRoute = (doc.canonicalRoute || doc.overview?.canonicalRoute || '').trim();
     if (canonicalRoute && typeof actions.navigateToCanonicalResource === 'function') {
       actions.navigateToCanonicalResource(canonicalRoute);
-    } else {
-      window.history.pushState({}, '', `/#document/${encodeURIComponent(doc.id)}`);
-      actions.renderCurrentRoute();
+    } else if (typeof actions.navigateToDocument === 'function') {
+      actions.navigateToDocument(doc.id);
     }
   };
 

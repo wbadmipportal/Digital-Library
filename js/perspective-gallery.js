@@ -186,9 +186,8 @@ export function mountPerspectiveGallery(sectionEl, { documents, categories, canR
     if (!item) return;
     if (item.canonicalRoute && typeof actions.navigateToCanonicalResource === 'function') {
       actions.navigateToCanonicalResource(item.canonicalRoute);
-    } else {
-      window.history.pushState({}, '', `/#document/${encodeURIComponent(item.id)}`);
-      actions.renderCurrentRoute();
+    } else if (typeof actions.navigateToDocument === 'function') {
+      actions.navigateToDocument(item.id);
     }
   };
 

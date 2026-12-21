@@ -568,7 +568,9 @@ export function renderDashboardView(containerEl, state, actions) {
     const go = () => {
       const action = el.getAttribute('data-stat-action');
       if (action === 'topics') {
-        window.location.hash = '#categories';
+        if (typeof actions.navigateToCategories === 'function') {
+          actions.navigateToCategories();
+        }
       } else if (action === 'all') {
         actions.navigateToLibrary({ categoryId: 'all', contentType: 'all', contentTypes: null, fileType: 'all' });
       } else if (action === 'manuals') {

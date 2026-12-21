@@ -448,8 +448,7 @@ export async function renderVermicompostPrepArticleView(containerEl, state, acti
     a.addEventListener('click', (e) => {
       e.preventDefault();
       const targetHash = a.getAttribute('data-vp-hash');
-      window.history.replaceState({}, '', `/${targetHash}`);
-      window.location.hash = targetHash;
+      if (targetHash === '#categories' && typeof actions.navigateToCategories === 'function') { actions.navigateToCategories(); } else if (typeof actions.navigateToDashboard === 'function') { actions.navigateToDashboard(); }
     });
   });
 
@@ -483,8 +482,7 @@ export async function renderVermicompostPrepArticleView(containerEl, state, acti
     a.addEventListener('click', (e) => {
       e.preventDefault();
       const docId = a.getAttribute('data-vp-doc');
-      window.history.replaceState({}, '', `/#document/${encodeURIComponent(docId)}`);
-      window.location.hash = `#document/${encodeURIComponent(docId)}`;
+      if (typeof actions.navigateToDocument === 'function') { actions.navigateToDocument(docId); }
     });
   });
 

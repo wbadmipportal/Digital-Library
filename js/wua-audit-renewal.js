@@ -290,8 +290,7 @@ export async function renderWuaAuditRenewalArticleView(containerEl, state, actio
   containerEl.querySelectorAll('[data-war-hash]').forEach((a) => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      window.history.replaceState({}, '', `/${a.getAttribute('data-war-hash')}`);
-      window.location.hash = a.getAttribute('data-war-hash');
+      const __h = a.getAttribute('data-war-hash') || ''; if (__h === '#categories' && typeof actions.navigateToCategories === 'function') { actions.navigateToCategories(); } else if (typeof actions.navigateToDashboard === 'function') { actions.navigateToDashboard(); }
     });
   });
 

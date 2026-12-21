@@ -306,8 +306,7 @@ export async function renderDamBreachPaperArticleView(containerEl, state, action
   containerEl.querySelectorAll('[data-dbp-hash]').forEach((a) => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      window.history.replaceState({}, '', `/${a.getAttribute('data-dbp-hash')}`);
-      window.location.hash = a.getAttribute('data-dbp-hash');
+      const __h = a.getAttribute('data-dbp-hash') || ''; if (__h === '#categories' && typeof actions.navigateToCategories === 'function') { actions.navigateToCategories(); } else if (typeof actions.navigateToDashboard === 'function') { actions.navigateToDashboard(); }
     });
   });
 

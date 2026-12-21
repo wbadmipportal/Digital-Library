@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="./css/styles.css?v=20261221-gh1">
+  <link rel="stylesheet" href="./css/styles.css?v=20261221-gh2">
   <script src="./vendor/pdfjs/pdf.min.js"></script>
   <script src="./vendor/mammoth/mammoth.browser.min.js"></script>
   <script src="./vendor/jszip/jszip.min.js"></script>
@@ -35,7 +35,7 @@
   <!-- Main Institutional Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#dashboard" class="brand" aria-label="WBADMIP Digital Knowledge Portal Home">
+      <a href="./" class="brand" aria-label="WBADMIP Digital Knowledge Portal Home">
         <span class="brand__emblem" aria-hidden="true">
           <img src="./assets/brand/wbadmip-logo.png" alt="WBADMIP" class="brand__logo-img">
         </span>
@@ -97,29 +97,29 @@
       </button>
 
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-        <a href="#dashboard" class="nav-link" data-route="dashboard" data-i18n="nav.dashboard">Dashboard</a>
-        <a href="#library" class="nav-link" data-route="library" data-i18n="nav.library">Library</a>
-        <a href="#categories" class="nav-link" data-route="categories" data-i18n="nav.categories">Topics</a>
-        <a href="/wbadmip" class="nav-link" data-route="wbadmip" id="nav-wbadmip-link" data-i18n="nav.wbadmip">WBADMIP</a>
+        <a href="./" class="nav-link" data-route="dashboard" data-i18n="nav.dashboard">Dashboard</a>
+        <a href="./library" class="nav-link" data-route="library" data-i18n="nav.library">Library</a>
+        <a href="./topics" class="nav-link" data-route="categories" data-i18n="nav.categories">Topics</a>
+        <a href="./wbadmip" class="nav-link" data-route="wbadmip" id="nav-wbadmip-link" data-i18n="nav.wbadmip">WBADMIP</a>
         <div class="nav-dropdown" id="nav-media-dropdown">
           <button type="button" class="nav-link nav-dropdown__toggle" id="nav-media-toggle" aria-expanded="false" aria-controls="nav-media-menu" data-route="media-centre">
             <span data-i18n="nav.mediaCentre">Media Centre</span>
             <span aria-hidden="true">&#9662;</span>
           </button>
           <div class="nav-dropdown__menu" id="nav-media-menu" hidden>
-            <a href="/gallery" class="nav-dropdown__item" data-media-nav="gallery" data-i18n="nav.gallery">Photo Gallery</a>
-            <a href="/media/youtube" class="nav-dropdown__item" data-media-nav="youtube" data-i18n="nav.youtube">YouTube Videos</a>
-            <a href="/media/blog" class="nav-dropdown__item" data-media-nav="blog" data-social-platform="blog" data-i18n="nav.blog">Project Blog</a>
-            <a href="/media/facebook" class="nav-dropdown__item" data-media-nav="facebook" data-social-platform="facebook" data-i18n="nav.facebook">Facebook Updates</a>
-            <a href="/media/x" class="nav-dropdown__item" data-media-nav="x" data-social-platform="twitter" data-i18n="nav.twitter">X / Twitter Updates</a>
+            <a href="./gallery" class="nav-dropdown__item" data-media-nav="gallery" data-i18n="nav.gallery">Photo Gallery</a>
+            <a href="./media/youtube" class="nav-dropdown__item" data-media-nav="youtube" data-i18n="nav.youtube">YouTube Videos</a>
+            <a href="./media/blog" class="nav-dropdown__item" data-media-nav="blog" data-social-platform="blog" data-i18n="nav.blog">Project Blog</a>
+            <a href="./media/facebook" class="nav-dropdown__item" data-media-nav="facebook" data-social-platform="facebook" data-i18n="nav.facebook">Facebook Updates</a>
+            <a href="./media/x" class="nav-dropdown__item" data-media-nav="x" data-social-platform="twitter" data-i18n="nav.twitter">X / Twitter Updates</a>
           </div>
         </div>
-        <a href="#submissions" class="nav-link" data-route="submissions" id="nav-submissions-link" hidden data-i18n="nav.submissions">Upload &amp; My Submissions</a>
-        <a href="#pending" class="nav-link" data-route="pending" id="nav-pending-link" hidden>
+        <a href="./submissions" class="nav-link" data-route="submissions" id="nav-submissions-link" hidden data-i18n="nav.submissions">Upload &amp; My Submissions</a>
+        <a href="./pending" class="nav-link" data-route="pending" id="nav-pending-link" hidden>
           <span data-i18n="nav.pending">Pending Review</span>
           <span class="nav-badge" id="nav-pending-badge">0</span>
         </a>
-        <a href="#superadmin" class="nav-link nav-link--admin" data-route="superadmin" id="nav-superadmin-link" hidden data-i18n="nav.superadmin">
+        <a href="./superadmin" class="nav-link nav-link--admin" data-route="superadmin" id="nav-superadmin-link" hidden data-i18n="nav.superadmin">
           Super Admin Console
         </a>
       </nav>
@@ -159,24 +159,24 @@
       <div class="footer-col">
         <h3 class="footer-heading" data-i18n="footer.explore">Explore</h3>
         <ul class="footer-links">
-          <li><a href="#dashboard" data-i18n="nav.dashboard">Dashboard</a></li>
-          <li><a href="#library" data-i18n="nav.library">Library</a></li>
-          <li><a href="#categories" data-i18n="nav.categories">Topics</a></li>
-          <li><a href="/wbadmip" data-footer-route="/wbadmip" data-i18n="nav.wbadmip">WBADMIP</a></li>
-          <li><a href="/media/youtube" data-footer-route="/media/youtube" data-i18n="nav.youtube">YouTube Videos</a></li>
-          <li><a href="/gallery" data-footer-route="/gallery" data-i18n="nav.gallery">Photo Gallery</a></li>
+          <li><a href="./" data-footer-route="/" data-i18n="nav.dashboard">Dashboard</a></li>
+          <li><a href="./library" data-footer-route="/library" data-i18n="nav.library">Library</a></li>
+          <li><a href="./topics" data-footer-route="/topics" data-i18n="nav.categories">Topics</a></li>
+          <li><a href="./wbadmip" data-footer-route="/wbadmip" data-i18n="nav.wbadmip">WBADMIP</a></li>
+          <li><a href="./media/youtube" data-footer-route="/media/youtube" data-i18n="nav.youtube">YouTube Videos</a></li>
+          <li><a href="./gallery" data-footer-route="/gallery" data-i18n="nav.gallery">Photo Gallery</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h3 class="footer-heading" data-i18n="footer.topics">Topics</h3>
         <ul class="footer-links">
-          <li><a href="#topic/project-scheme-info" data-footer-topic="project-scheme-info" data-i18n="topic.project-scheme-info.name">Project &amp; Scheme Information</a></li>
-          <li><a href="#topic/wua-community-dev" data-footer-topic="wua-community-dev" data-i18n="topic.wua-community-dev.name">WUA &amp; Community Development</a></li>
-          <li><a href="#topic/agriculture-horticulture" data-footer-topic="agriculture-horticulture" data-i18n="topic.agriculture-horticulture.name">Agriculture &amp; Horticulture</a></li>
-          <li><a href="#topic/fisheries-pond-mgmt" data-footer-topic="fisheries-pond-mgmt" data-i18n="topic.fisheries-pond-mgmt.name">Fisheries &amp; Pond Management</a></li>
-          <li><a href="#topic/institutional-development" data-footer-topic="institutional-development" data-i18n="topic.institutional-development.name">Institutional Development</a></li>
-          <li><a href="#topic/field-activities-villages" data-footer-topic="field-activities-villages" data-i18n="topic.field-activities-villages.name">Field Activities &amp; Model Villages</a></li>
+          <li><a href="./topic/project-scheme-info" data-footer-topic="project-scheme-info" data-i18n="topic.project-scheme-info.name">Project &amp; Scheme Information</a></li>
+          <li><a href="./topic/wua-community-dev" data-footer-topic="wua-community-dev" data-i18n="topic.wua-community-dev.name">WUA &amp; Community Development</a></li>
+          <li><a href="./topic/agriculture-horticulture" data-footer-topic="agriculture-horticulture" data-i18n="topic.agriculture-horticulture.name">Agriculture &amp; Horticulture</a></li>
+          <li><a href="./topic/fisheries-pond-mgmt" data-footer-topic="fisheries-pond-mgmt" data-i18n="topic.fisheries-pond-mgmt.name">Fisheries &amp; Pond Management</a></li>
+          <li><a href="./topic/institutional-development" data-footer-topic="institutional-development" data-i18n="topic.institutional-development.name">Institutional Development</a></li>
+          <li><a href="./topic/field-activities-villages" data-footer-topic="field-activities-villages" data-i18n="topic.field-activities-villages.name">Field Activities &amp; Model Villages</a></li>
         </ul>
       </div>
 
@@ -241,6 +241,6 @@
   <!-- Toast Region -->
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261221-gh1"></script>
+  <script type="module" src="./js/app.js?v=20261221-gh2"></script>
 </body>
 </html>

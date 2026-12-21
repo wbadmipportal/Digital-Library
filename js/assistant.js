@@ -239,8 +239,9 @@ function navigateAssistantLink(type, target) {
   } else if (type === 'canonical') {
     assistantActionsRef.navigateToCanonicalResource(target);
   } else if (type === 'doc') {
-    window.history.pushState({}, '', `/#document/${encodeURIComponent(target)}`);
-    assistantActionsRef.renderCurrentRoute();
+    if (typeof assistantActionsRef.navigateToDocument === 'function') {
+      assistantActionsRef.navigateToDocument(target);
+    }
   } else if (type === 'video') {
     assistantActionsRef.navigateToMediaVideo(target);
   } else if (type === 'search') {

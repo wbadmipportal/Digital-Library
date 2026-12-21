@@ -274,8 +274,7 @@ export function renderWuaSustainabilityArticleView(containerEl, state, actions) 
   containerEl.querySelectorAll('[data-ws-hash]').forEach((a) => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      window.history.replaceState({}, '', `/${a.getAttribute('data-ws-hash')}`);
-      window.location.hash = a.getAttribute('data-ws-hash');
+      const __h = a.getAttribute('data-ws-hash') || ''; if (__h === '#categories' && typeof actions.navigateToCategories === 'function') { actions.navigateToCategories(); } else if (typeof actions.navigateToDashboard === 'function') { actions.navigateToDashboard(); }
     });
   });
 
